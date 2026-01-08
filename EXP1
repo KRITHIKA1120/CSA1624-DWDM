@@ -1,0 +1,31 @@
+# Age intervals (lower and upper limits)
+lower <- c(1, 5, 15, 20, 50, 80)
+upper <- c(5, 15, 20, 50, 80, 110)
+
+# Frequencies
+f <- c(200, 450, 300, 1500, 700, 44)
+
+# Total frequency
+N <- sum(f)
+cat("Total frequency =", N, "\n")
+
+# Cumulative frequency
+cf <- cumsum(f)
+cat("Cumulative frequencies:\n")
+print(cf)
+
+# Find median class
+median_pos <- N / 2
+median_class <- which(cf >= median_pos)[1]
+
+# Values for median formula
+L <- lower[median_class]
+h <- upper[median_class] - lower[median_class]
+cf_prev <- ifelse(median_class == 1, 0, cf[median_class - 1])
+f_med <- f[median_class]
+
+# Median calculation
+median <- L + ((median_pos - cf_prev) / f_med) * h
+
+# Output
+cat("Approximate Median =", median, "\n")
